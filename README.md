@@ -1,0 +1,89 @@
+# bridefromtheeast.com
+
+The website for The Bride from the East: Theology of the Body through Eastern Christian spirituality.
+
+Everything runs on Cloudflare: the pages are static files served by **Cloudflare Workers (static assets)**, and the forms post to a small Worker that saves each submission in a **Cloudflare D1** database.
+
+> **Styling is a neutral placeholder.** The brand guide is being redone. When it's ready, change the variables at the top of `public/css/style.css` (colors, fonts, spacing).
+
+## What's here
+
+```
+public/                 Static site (served as-is)
+  index.html            Home, funnels to class sign-up
+  about/                About
+  class/                The Class, with the sign-up (waitlist) form
+  speaking/             Speaking, with the inquiry form
+  contact/              Contact form
+  thanks/               Shown after any form is sent
+  404.html              Not-found page
+  css/style.css         All styles; theme variables in :root
+  js/forms.js           Sends forms without a page reload (forms still work without JS)
+src/
+  index.js              Worker: POST /api/class-signup, /api/speaking-inquiry, /api/contact
+  forms.js              Which fields each form accepts, required fields, max lengths
+migrations/
+  0001_create_submissions.sql   D1 tables: class_signups, speaking_inquiries, contact_messages
+wrangler.jsonc          Cloudflare config (assets, D1 binding, custom domain)
+```
+
+## How it deploys
+
+The site lives in its own Cloudflare account ("Bride from the East"), separate from any other sites. The Worker `bridefromtheeast` is connected to this GitHub repo (Workers Builds), so **every push to `main` deploys the site automatically**.
+
+The D1 database is created automatically on the first deploy (see `wrangler.jsonc`), and the Worker creates its tables from `migrations/0001_create_submissions.sql` the first time a form is sent. To change tables later, add a new numbered `.sql` file in `migrations/` and run `npm run db:migrate:remote`.
+
+### Custom domain
+
+`bridefromtheeast.com` is registered in the same Cloudflare account as the Worker. The `routes` block in `wrangler.jsonc` attaches it on every deploy, and Cloudflare creates the DNS records and SSL certificates for `bridefromtheeast.com` and `www.bridefromtheeast.com`. If the domain has old DNS records for `@` or `www` (for example from a parking page), delete them in **DNS → Records** first.
+
+To send `www` to the bare domain instead of serving both: **Rules → Redirect Rules → Create rule** using the "Redirect from WWW to root" template.
+
+### Deploying by hand
+
+You need [Node.js](https://nodejs.org) 20 or newer.
+
+```sh
+npm install
+npx wrangler login     # opens a browser to sign in to Cloudflare
+npm run deploy
+```
+
+## Run it locally
+
+```sh
+npm run db:migrate:local     # first time only
+npm run dev                  # http://localhost:8787
+```
+
+Local form submissions go to a local copy of the database in `.wrangler/`, not the live one.
+
+## Reading form submissions
+
+Until email notifications are added, submissions live only in D1. To see them:
+
+- **Dashboard:** Storage & Databases → D1 → the `bridefromtheeast-…` database → **Console**, then run e.g.
+  `SELECT * FROM class_signups ORDER BY created_at DESC;`
+- **Command line:**
+  ```sh
+  npx wrangler d1 execute DB --remote --command "SELECT * FROM speaking_inquiries ORDER BY created_at DESC"
+  ```
+- To export the waitlist: `npx wrangler d1 export DB --remote --table class_signups --output waitlist.sql`, or copy results from the dashboard console.
+
+Each table has a `status` column (e.g. `waitlist`, `registered`; `new`, `contacted`, `booked`) you can update as you follow up.
+
+## Giving the site owner admin access
+
+The site is for a friend, and she should end up owning it. Two parts:
+
+1. **Cloudflare (domain, hosting, database):** in the Cloudflare dashboard, **Manage Account → Members → Invite**, enter her email, and give her the **Administrator** role (or **Super Administrator** if she should be able to manage billing and members). Longer term, the cleanest setup is for the domain and Worker to live in *her* Cloudflare account with Rachel invited as a member; domains can be moved between accounts with Cloudflare's account-to-account domain transfer.
+2. **GitHub (code):** repo **Settings → Collaborators → Add people**, or transfer the repo to her account under **Settings → General → Danger Zone → Transfer ownership**.
+
+## To do
+
+- [ ] **Brand**: apply the new brand guide via the CSS variables in `public/css/style.css`.
+- [ ] **Copy**: replace every "Placeholder" on the pages.
+- [ ] **Email notifications**: see the `TODO` in `src/index.js`. Options: Cloudflare Email Routing's `send_email` binding (free, sends to a verified address) or a provider like Resend or Postmark.
+- [ ] **Payments**: undecided whether the class takes payment. If yes, Stripe Checkout fits well: add a `/api/checkout` route and a migration adding payment columns to `class_signups`.
+- [ ] **Spam**: forms have a hidden honeypot field. If spam gets through, add [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/).
+- [ ] **Analytics**: turn on Cloudflare Web Analytics (free, no cookie banner needed) in the dashboard.

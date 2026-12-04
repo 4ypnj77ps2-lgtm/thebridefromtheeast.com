@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | The Bride from the East</title>
+  <meta name="description" content="Placeholder contact description.">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/forms.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="/">The Bride from the East</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/about/">About</a>
+        <a href="/class/">The Class</a>
+        <a href="/speaking/">Speaking</a>
+        <a href="/contact/" aria-current="page">Contact</a>
+        <a class="button button-small" href="/class/#form">Sign up</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container narrow">
+        <h1>Contact</h1>
+        <p class="lead">Placeholder: questions, prayer requests, or just hello.</p>
+      </div>
+    </section>
+    <section class="section" id="form">
+      <div class="container narrow">
+        <p class="muted">Looking to book a talk? Use the <a href="/speaking/#form">speaking inquiry form</a>. Want to join the class? <a href="/class/#form">Sign up here</a>.</p>
+        <form class="form" method="post" action="/api/contact" data-ajax>
+          <div class="form-status" role="status" aria-live="polite" hidden></div>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name <span class="req">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="200">
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="req">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="320">
+            </div>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" maxlength="300">
+          </div>
+          <div class="field">
+            <label for="message">Message <span class="req">*</span></label>
+            <textarea id="message" name="message" rows="6" required maxlength="6000"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="button" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> The Bride from the East</p>
+      <nav aria-label="Footer">
+        <a href="/about/">About</a>
+        <a href="/class/">The Class</a>
+        <a href="/speaking/">Speaking</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
