@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adeline Khouri</title>
-<meta name="claude:search" content="A one-page speaker website for a Theology of the Body educator and international speaker. Visitors read her biography and a personal reflection, see her talk themes, and send a speaking invitation through a form. Full-width hero of a dusk landscape with hills, cedars and an olive branch with a large white serif name and outlined buttons, then calm white and rose sections.">
+<meta name="claude:search" content="A one-page speaker website for a Theology of the Body educator and international speaker. Visitors read her biography and a personal reflection, see her talk themes, and send a speaking invitation through a form. Full-width hero of a historic landscape painting of a Lebanese valley with a large white serif name and outlined buttons, then calm white and rose sections.">
 <meta name="description" content="Adeline Khouri, the little bride from the East: Franco-Lebanese international speaker and Theology of the Body educator. Invite her to speak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 <style>
 /* VOICE  tender, prayerful and warm; a speaker people just heard and want to find again
    IDEA   Syriac Lebanese heritage: a carved Maronite stone arch and Syriac cross over golden-hour hills, cedars and olive, on parchment
-   PICTURE full-bleed dusk landscape of hills, cedars and an olive branch, her name in large white serif
+   PICTURE full-bleed historic painting of a Lebanese valley, her name in large white serif over a navy veil
    COLOUR warm cream ground, deep navy headings, burgundy accents, soft olive leaves
    TYPE   Playfair Display (display) + Karla (text)
    LAYOUT full-bleed hero with centred title and outlined buttons (after a site she loves); calm cream bands below */
@@ -34,8 +34,8 @@ p{margin:0 0 1em;max-width:66ch}
 .alt{background:var(--bg2)}
 .label{color:var(--rosed);font-size:17px;font-weight:600;margin:0 0 .6em}
 .hero{position:relative;min-height:min(88svh,760px);display:grid;color:#fff;background:#1c2a4a;overflow:hidden}
-.hero .scene{position:absolute;inset:0;width:100%;height:100%}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,44,.55),rgba(16,24,44,.18) 45%,rgba(16,24,44,.5))}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 40%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,44,.55),rgba(16,24,44,.34) 45%,rgba(16,24,44,.58))}
 .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:20px max(4vw,16px)}
 .brand{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:26px;color:#fff;text-decoration:none}
 .top nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap}
@@ -115,7 +115,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="syrcross" viewBox="-50 -50 100 100"><path d="M-7-34h14v27h27v14H7v27H-7V7h-27V-7h27z" fill="currentColor"/><g fill="currentColor"><circle cx="0" cy="-41" r="6"/><circle cx="-7" cy="-36" r="4.5"/><circle cx="7" cy="-36" r="4.5"/><circle cx="0" cy="41" r="6"/><circle cx="-7" cy="36" r="4.5"/><circle cx="7" cy="36" r="4.5"/><circle cx="-41" cy="0" r="6"/><circle cx="-36" cy="-7" r="4.5"/><circle cx="-36" cy="7" r="4.5"/><circle cx="41" cy="0" r="6"/><circle cx="36" cy="-7" r="4.5"/><circle cx="36" cy="7" r="4.5"/></g></symbol></defs></svg>
 <main id="top">
   <section class="hero">
-    <svg class="scene" id="scene" aria-hidden="true"></svg>
+    <img class="scene" src="img/hero.jpg" alt="" width="1800" height="1264" fetchpriority="high">
     <div class="shade"></div>
     <header class="top">
       <a class="brand" href="#top">Adeline Khouri</a>
@@ -280,50 +280,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
   });
 }
 
-{
-  const s = document.getElementById("scene");
-  const draw = () => {
-    const W = s.clientWidth, H = s.clientHeight;
-    if (!W || !H) return;
-    let seed = 11;
-    const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const ridge = (base, amp, n) => {
-      let d = `M0 ${H}L0 ${base}`;
-      for (let i = 1; i <= n; i++) {
-        const x = W * i / n, y = base - amp * (.4 + r() * .6) * Math.sin(i * 1.7 + r());
-        d += `Q${(x - W / n / 2).toFixed(0)} ${(y - amp * .5).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}`;
-      }
-      return d + `L${W} ${H}Z`;
-    };
-    const cedar = (x, y, k, c) => `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})" fill="${c}"><rect x="-3" y="-90" width="6" height="94"/><path d="M-10-96h20l14 8h-48zM-30-76h60l18 9h-96zM-48-56h96l20 10h-136zM-62-36h124l18 10h-160z"/></g>`;
-    let out = `<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a4a"/><stop offset=".45" stop-color="#6d5a6e"/><stop offset=".72" stop-color="#e7b58c"/><stop offset="1" stop-color="#f6dfba"/></linearGradient>
-      <radialGradient id="sun"><stop offset="0" stop-color="#fff3d6"/><stop offset=".35" stop-color="#f8d79e" stop-opacity=".9"/><stop offset="1" stop-color="#f8d79e" stop-opacity="0"/></radialGradient>
-      <path id="lf" d="M0 0C12-12 36-13 50-4 36 8 12 9 0 0z"/></defs>
-      <rect width="${W}" height="${H}" fill="url(#sk)"/>
-      <circle cx="${W * .62}" cy="${H * .66}" r="${Math.min(W, H) * .32}" fill="url(#sun)"/>
-      <path d="${ridge(H * .70, H * .08, 7)}" fill="#a98a8c" opacity=".7"/>
-      <path d="${ridge(H * .78, H * .07, 9)}" fill="#7c6a78"/>`;
-    for (let i = 0; i < Math.round(W / 70); i++) out += cedar(r() * W, H * (.8 + r() * .04), .35 + r() * .2, "#4d4a5c");
-    out += `<path d="${ridge(H * .86, H * .05, 6)}" fill="#3d3f52"/>`;
-    for (let i = 0; i < Math.round(W / 160); i++) out += cedar(r() * W, H * (.9 + r() * .03), .7 + r() * .4, "#2b3044");
-    out += `<path d="${ridge(H * .95, H * .03, 5)}" fill="#1f2436"/>`;
-    const bx = W * .02, by = H * .99, len = Math.min(W * .55, 720);
-    let br = `<path d="M${bx} ${by}C${bx + len * .3} ${by - H * .16} ${bx + len * .6} ${by - H * .2} ${bx + len} ${by - H * .24}" stroke="#3a3326" stroke-width="5" fill="none"/>`;
-    for (let i = 1; i < 14; i++) {
-      const t = i / 14, x = bx + len * t, y = by - H * (.24 * Math.pow(t, .8));
-      const k = 1.1 + r() * .6;
-      br += `<use href="#lf" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${-60 - r() * 30}) scale(${k.toFixed(2)})" fill="#6b7a45"/>`;
-      br += `<use href="#lf" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${40 + r() * 30}) scale(${k.toFixed(2)})" fill="#55623a"/>`;
-      if (i % 4 === 2) br += `<ellipse cx="${x.toFixed(0)}" cy="${(y + 14).toFixed(0)}" rx="8" ry="10" fill="#3b4a2a"/>`;
-    }
-    out += br;
-    s.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    s.setAttribute("preserveAspectRatio", "none");
-    s.innerHTML = out;
-  };
-  const ro = new ResizeObserver(draw);
-  ro.observe(s);
-}
 </script>
 </body>
 </html>
