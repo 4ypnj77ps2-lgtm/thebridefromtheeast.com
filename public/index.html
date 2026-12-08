@@ -4,165 +4,142 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adeline Khouri</title>
-<meta name="claude:search" content="A one-page speaker website for a Theology of the Body educator and international speaker. Visitors read her biography and a personal reflection, see her talk themes, and send a speaking invitation through a form. Calm editorial look with a drawn stone arch, cedar and olive branch.">
+<meta name="claude:search" content="A one-page speaker website for a Theology of the Body educator and international speaker. Visitors read her biography and a personal reflection, see her talk themes, and send a speaking invitation through a form. Full-width hero of a dusk landscape with hills, cedars and an olive branch with a large white serif name and outlined buttons, then calm white and rose sections.">
 <meta name="description" content="Adeline Khouri, the little bride from the East: Franco-Lebanese international speaker and Theology of the Body educator. Invite her to speak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Karla:wght@400;600&family=Noto+Sans+Syriac:wght@400&display=swap">
 <style>
-/* VOICE  tender, prayerful, elegant; a speaker people just heard and want to find again
-   IDEA   an illuminated page from a Maronite book of hours: stone arch, cedar, olive, the Song of Songs
-   PICTURE a sunlit stone arch framing a cedar of Lebanon on hills, an olive branch across the threshold
-   COLOUR white ground, deep night-blue ink, Lebanese cedar green, one wine-red accent
-   TYPE   Cormorant (display, from her carousel's lettering) + Source Sans 3 (text)
-   LAYOUT hero: name and lines left, arch right on laptop; stacked name, arch, buttons on phone */
+/* VOICE  tender, prayerful and warm; a speaker people just heard and want to find again
+   IDEA   Syriac Lebanese heritage: a carved Maronite stone arch and Syriac cross over golden-hour hills, cedars and olive, on parchment
+   PICTURE full-bleed dusk landscape of hills, cedars and an olive branch, her name in large white serif
+   COLOUR warm cream ground, deep navy headings, burgundy accents, soft olive leaves
+   TYPE   Playfair Display (display) + Karla (text)
+   LAYOUT full-bleed hero with centred title and outlined buttons (after a site she loves); calm cream bands below */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1626);--bg2:light-dark(#f2f4f1,#152036);--ink:light-dark(#16213a,#eef0f4);--soft:light-dark(#4a5368,#b8bfcc);
---cedar:light-dark(#2f5a3c,#7fb08c);--wine:light-dark(#8c1d2e,#e0788a);--line:light-dark(#d9dde3,#2a3650);
---stone:light-dark(#e9dcc6,#3a3428);--stone2:light-dark(#d7c5a6,#2c271e);--sky1:light-dark(#f7efe3,#1a2540);--sky2:light-dark(#fde7cf,#2b2f4a);--hill:light-dark(#c9d3c4,#24324a);--hill2:light-dark(#a9b9a6,#1d2a3f)}
+--bg:light-dark(#fbf7ef,#121827);--bg2:light-dark(#f3eadb,#1a2134);--ink:light-dark(#1c2a4a,#eef0f5);--soft:light-dark(#4e5870,#b9bfcd);
+--rose:light-dark(#7d1f2c,#d27a86);--rosed:light-dark(#7d1f2c,#e39aa4);--green:light-dark(#5e6b3c,#a9b67f);--teal:light-dark(#7d1f2c,#b8404f);--line:light-dark(#e3d8c4,#2b3349)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Karla,system-ui,sans-serif;overflow-x:clip}
 img,svg{max-width:100%}
-a{color:var(--wine)}
-h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
-h1{font-size:clamp(48px,8vw,88px)}
-h2{font-size:clamp(32px,4.4vw,48px)}
-h3{font-size:26px}
+a{color:var(--rosed)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .45em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
 p{margin:0 0 1em;max-width:66ch}
 .wrap{max-width:1180px;margin:0 auto}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}
 .alt{background:var(--bg2)}
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
-.brand{font-family:Cormorant,Georgia,serif;font-size:24px;font-weight:600;color:var(--ink);text-decoration:none}
-.top nav{display:flex;gap:6px 20px;flex-wrap:wrap}
-.top nav a{color:var(--ink);text-decoration:none;font-size:16px;padding:8px 0}
-.top nav a:hover{color:var(--wine)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.kicker{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:clamp(24px,3vw,32px);color:var(--wine);margin:0 0 .6em}
-.lead{font-size:19px;color:var(--soft)}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--wine);color:#fff;text-decoration:none;font-weight:600;border:2px solid var(--wine);font-size:16px;cursor:pointer;font-family:inherit}
-.btn.ghost{background:transparent;color:var(--wine)}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--cedar);outline-offset:2px}
-.art{aspect-ratio:4/4.4;width:100%}
-.art svg{width:100%;height:100%;display:block}
-.welcome{background:var(--ink);color:var(--bg)}
+.label{color:var(--rosed);font-size:17px;font-weight:600;margin:0 0 .6em}
+.hero{position:relative;min-height:min(88svh,760px);display:grid;color:#fff;background:#1c2a4a;overflow:hidden}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,44,.55),rgba(16,24,44,.18) 45%,rgba(16,24,44,.5))}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:20px max(4vw,16px)}
+.brand{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:26px;color:#fff;text-decoration:none}
+.top nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;font-size:17px;padding:8px 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.top nav a.pill{background:var(--rose);padding:10px 22px;border-radius:2px}
+:root .top nav a.pill{background:#7d1f2c}
+.hero-in{position:relative;z-index:2;align-self:center;text-align:center;padding:24px max(5vw,16px) 72px}
+.kicker{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);margin:0 0 .3em;opacity:.95}
+.hero h1{font-size:clamp(52px,9vw,104px);line-height:1;margin:0 0 .3em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .lead{font-size:clamp(17px,1.8vw,20px);max-width:44ch;margin:0 auto 28px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:2px solid currentColor;color:inherit;text-decoration:none;font-weight:600;font-size:17px;font-family:inherit;background:transparent;cursor:pointer;border-radius:2px}
+.hero .btn{color:#fff;background:rgba(0,0,0,.12)}
+.hero .btn:hover{background:rgba(255,255,255,.16)}
+.btn.solid{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.solid:hover{filter:brightness(1.1)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.welcome{background:var(--rose);color:#fff}
+:root .welcome{background:#7d1f2c}
 .welcome .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:center}
-.welcome h2{margin:0 0 .2em;font-size:clamp(28px,3.6vw,40px)}
-.welcome p{margin:0;opacity:.85}
-.welcome .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.welcome h2{margin:0 0 .2em;font-size:clamp(26px,3.4vw,38px)}
+.welcome p{margin:0}
+.welcome .btn{color:#fff}
+.welcome .btn:hover{background:rgba(255,255,255,.15)}
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
 .roles{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.roles li{padding:14px 0;border-bottom:1px solid var(--line)}
-.roles b{display:block;font-family:Cormorant,Georgia,serif;font-size:22px;font-weight:600}
-.roles span{color:var(--soft);font-size:15px}
-.reflect .wrap{max-width:880px}
-.reflect blockquote{margin:0;font-family:Cormorant,Georgia,serif;font-size:clamp(24px,3vw,32px);line-height:1.3}
-.reflect blockquote p{max-width:none;margin:0 0 .7em}
-.reflect .big{font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:600}
-.reflect em{color:var(--wine)}
-.words{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:Cormorant,Georgia,serif;font-style:italic;font-size:26px;color:var(--wine);margin:.2em 0 .9em}
-.sig{font-family:"Source Sans 3",sans-serif;font-size:16px;color:var(--soft);margin-top:1.4em}
+.roles li{padding:16px 0;border-bottom:1px solid var(--line)}
+.roles b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:600}
+.roles span{color:var(--soft);font-size:16px}
+.reflect .wrap{max-width:860px}
+.reflect blockquote{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(21px,2.5vw,27px);line-height:1.45}
+.reflect blockquote p{max-width:none;margin:0 0 .8em}
+.reflect .big{font-size:clamp(32px,4.6vw,52px);line-height:1.1;font-weight:600}
+.reflect em{color:var(--rosed)}
+h1,h2,h3{color:inherit}
+.band h2,.band h3{color:var(--ink)}
+.words{display:flex;flex-wrap:wrap;gap:8px 22px;font-style:italic;color:var(--green);margin:.2em 0 1em}
+.sig{font-size:16px;color:var(--soft);margin-top:1.4em}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:28px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px}
-.alt .card{background:var(--bg)}
+.card{background:var(--bg);border-top:3px solid var(--rose);padding:22px 4px 6px}
 .card p{color:var(--soft);font-size:16px;margin:0}
-.note{font-size:14px;color:var(--soft);margin-top:16px}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
 .vision{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
-.vision li{border:1px solid var(--cedar);color:var(--cedar);border-radius:999px;padding:6px 16px;font-size:16px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.vision li{border:1px solid var(--green);color:var(--green);border-radius:2px;padding:6px 14px;font-size:16px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;background:var(--bg);border:1px solid var(--line);padding:clamp(20px,3vw,32px)}
 .f{display:flex;flex-direction:column;gap:6px}
 .f.full{grid-column:1/-1}
 label{font-weight:600;font-size:15px}
-.req{color:var(--wine)}
-input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+.req{color:var(--rosed)}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:2px;padding:11px 12px;min-height:46px;width:100%}
 textarea{min-height:130px;resize:vertical}
-[aria-invalid=true]{border-color:var(--wine)}
-.err{color:var(--wine);font-size:14px;margin:0}
+[aria-invalid=true]{border-color:var(--rosed)}
+.err{color:var(--rosed);font-size:14px;margin:0}
 .hp{position:absolute;left:-9999px}
-.status{grid-column:1/-1;margin:0;padding:12px 14px;border-radius:10px;font-weight:600}
-.status.ok{background:color-mix(in srgb,var(--cedar) 15%,transparent);color:var(--cedar)}
-.status.bad{background:color-mix(in srgb,var(--wine) 12%,transparent);color:var(--wine)}
+.status{grid-column:1/-1;margin:0;padding:12px 14px;font-weight:600}
+.status.ok{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+.status.bad{background:color-mix(in srgb,var(--rose) 16%,transparent);color:var(--rosed)}
 .invite .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
-footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:15px;color:var(--soft)}
+footer{background:#1c2a4a;color:#fff;padding:32px max(5vw,16px);font-size:15px}
+
+footer a{color:#fff}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
-@media(max-width:860px){.hero .wrap,.two,.invite .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:460px;aspect-ratio:4/3.4;justify-self:center}.welcome .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.top nav a.hide-sm{display:none}body{font-size:16px}}
-@media(prefers-reduced-motion:no-preference){.sun{animation:glow 6s ease-in-out infinite alternate}}
-@keyframes glow{from{opacity:.75}to{opacity:1}}
+.welcome h2{color:#fff}
+.hero-in{max-width:880px;justify-self:center;width:100%}
+.archframe{position:absolute;inset:-8px 4% 10px;z-index:-1;pointer-events:none}
+.archframe svg{width:100%;height:100%;overflow:visible}
+.frieze{height:22px;background-color:#1c2a4a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 11L11 0l11 11-11 11zM22 11L33 0l11 11-11 11z' fill='none' stroke='%23c9a86a' stroke-width='1.4'/%3E%3Cpath d='M9 11h4M11 9v4M31 11h4M33 9v4' stroke='%23c9a86a' stroke-width='1.6'/%3E%3C/svg%3E");background-position:center}
+.parch{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.orn{display:block;width:34px;height:34px;color:var(--rose);margin:0 0 14px}
+.syr{font-family:"Noto Sans Syriac",serif;font-size:26px;direction:rtl;unicode-bidi:isolate;margin-inline-end:10px;color:#c9a86a}
+@media(max-width:860px){.two,.invite .wrap,.welcome .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.top nav a.hide-sm{display:none}body{font-size:16px}.btns .btn{width:100%}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top">Adeline Khouri</a>
-    <nav aria-label="Main">
-      <a href="#about">About</a>
-      <a class="hide-sm" href="#reflection">Reflection</a>
-      <a href="#speaking">Speaking</a>
-      <a href="#invite">Invite her</a>
-    </nav>
-  </div>
-</header>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="syrcross" viewBox="-50 -50 100 100"><path d="M-7-34h14v27h27v14H7v27H-7V7h-27V-7h27z" fill="currentColor"/><g fill="currentColor"><circle cx="0" cy="-41" r="6"/><circle cx="-7" cy="-36" r="4.5"/><circle cx="7" cy="-36" r="4.5"/><circle cx="0" cy="41" r="6"/><circle cx="-7" cy="36" r="4.5"/><circle cx="7" cy="36" r="4.5"/><circle cx="-41" cy="0" r="6"/><circle cx="-36" cy="-7" r="4.5"/><circle cx="-36" cy="7" r="4.5"/><circle cx="41" cy="0" r="6"/><circle cx="36" cy="-7" r="4.5"/><circle cx="36" cy="7" r="4.5"/></g></symbol></defs></svg>
 <main id="top">
-  <section class="band hero">
-    <div class="wrap">
-      <div>
-        <p class="kicker">The little bride from the East</p>
-        <h1>Adeline Khouri</h1>
-        <p class="lead">Franco-Lebanese international speaker and Theology of the Body educator, passionate about proclaiming the beauty and dignity of the human person.</p>
-        <p>She draws on Maronite spirituality, the Song of Songs and the wisdom of the Eastern Fathers to enrich our understanding of the human person and our vocation to love.</p>
-        <div class="btns">
-          <a class="btn" href="#invite">Invite Adeline to speak</a>
-          <a class="btn ghost" href="#about">Read her story</a>
-        </div>
-      </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
-            <linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--stone)"/><stop offset="1" stop-color="var(--stone2)"/></linearGradient>
-            <clipPath id="door"><path d="M110 420V200a90 90 0 0 1 180 0v220z"/></clipPath>
-            <g id="leaf"><path d="M0 0c6-9 18-12 26-10-4 9-15 14-26 10z" fill="var(--cedar)"/></g>
-          </defs>
-          <g clip-path="url(#door)">
-            <rect x="100" y="100" width="200" height="330" fill="url(#sky)"/>
-            <circle class="sun" cx="236" cy="196" r="34" fill="#f6c98a" opacity=".9"/>
-            <path d="M100 330c40-30 80-34 120-18s60 8 90-10v130H100z" fill="var(--hill)"/>
-            <path d="M100 360c50-18 100-20 150-6s40 4 60-2v90H100z" fill="var(--hill2)"/>
-            <g fill="var(--cedar)">
-              <rect x="196" y="262" width="8" height="92" fill="#6b4f35"/>
-              <path d="M200 236l-44 26h88z"/><path d="M200 252l-58 30h116z"/><path d="M200 272l-70 32h140z"/><path d="M200 294l-56 26h112z" opacity=".9"/>
-            </g>
-            <path d="M100 400h200v40H100z" fill="var(--stone2)"/>
-          </g>
-          <path d="M70 430V200a130 130 0 0 1 260 0v230h-40V200a90 90 0 0 0-180 0v230z" fill="url(#st)"/>
-          <path d="M70 200a130 130 0 0 1 260 0" fill="none" stroke="var(--stone2)" stroke-width="3"/>
-          <g fill="none" stroke="var(--stone2)" stroke-width="2" opacity=".8">
-            <path d="M110 200H70M290 200h40M128 142l-28-28M272 142l28-28M200 110V70"/>
-          </g>
-          <g transform="translate(200 90)" fill="var(--wine)">
-            <rect x="-3" y="-22" width="6" height="34" rx="2"/><rect x="-12" y="-12" width="24" height="6" rx="2"/>
-          </g>
-          <rect x="56" y="424" width="288" height="12" rx="3" fill="var(--stone2)"/>
-          <g transform="translate(40 410) rotate(-12)">
-            <path d="M0 0C80-10 170-6 260 4" stroke="#6b4f35" stroke-width="3" fill="none"/>
-            <use href="#leaf" x="30" y="-4" transform="rotate(-20 30 -4)"/><use href="#leaf" x="34" y="2" transform="rotate(160 34 2)"/>
-            <use href="#leaf" x="80" y="-7" transform="rotate(-24 80 -7)"/><use href="#leaf" x="86" y="-1" transform="rotate(150 86 -1)"/>
-            <use href="#leaf" x="130" y="-7" transform="rotate(-18 130 -7)"/><use href="#leaf" x="136" y="-1" transform="rotate(165 136 -1)"/>
-            <use href="#leaf" x="180" y="-5" transform="rotate(-22 180 -5)"/><use href="#leaf" x="186" y="1" transform="rotate(155 186 1)"/>
-            <use href="#leaf" x="228" y="-1" transform="rotate(-14 228 -1)"/>
-            <circle cx="112" cy="4" r="6" fill="#4a5a33"/><circle cx="204" cy="8" r="6" fill="#4a5a33"/>
-          </g>
-        </svg>
+  <section class="hero">
+    <svg class="scene" id="scene" aria-hidden="true"></svg>
+    <div class="shade"></div>
+    <header class="top">
+      <a class="brand" href="#top">Adeline Khouri</a>
+      <nav aria-label="Main">
+        <a class="hide-sm" href="#about">About</a>
+        <a class="hide-sm" href="#reflection">Reflection</a>
+        <a href="#speaking">Speaking</a>
+        <a class="pill" href="#invite">Invite her</a>
+      </nav>
+    </header>
+    <div class="hero-in" style="position:relative">
+      <div class="archframe" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M10 300V140A190 130 0 0 1 390 140V300" fill="none" stroke="#e9d3a6" stroke-opacity=".7" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M22 300V142A178 120 0 0 1 378 142V300" fill="none" stroke="#e9d3a6" stroke-opacity=".35" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
+      <svg class="orn" style="color:#e9d3a6;margin:0 auto 12px;width:40px;height:40px" aria-hidden="true"><use href="#syrcross"/></svg>
+      <p class="kicker">The little bride from the East</p>
+      <h1>Adeline Khouri</h1>
+      <p class="lead">Franco-Lebanese international speaker and Theology of the Body educator, proclaiming the beauty and dignity of the human person.</p>
+      <div class="btns">
+        <a class="btn" href="#invite">Invite Adeline to speak</a>
+        <a class="btn" href="#about">Read her story</a>
+        <a class="btn" href="#reflection">From Lebanon, for the Church</a>
       </div>
     </div>
   </section>
+  <div class="frieze" aria-hidden="true"></div>
 
   <section class="band welcome">
     <div class="wrap">
@@ -174,10 +151,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
     </div>
   </section>
 
-  <section class="band" id="about">
+  <section class="band parch" id="about">
     <div class="wrap two">
       <div>
-        <h2>About Adeline</h2>
+        <svg class="orn" aria-hidden="true"><use href="#syrcross"/></svg>
+        <p class="label">About Adeline</p>
+        <h2>Accompanying people in their personal, relational and spiritual growth</h2>
         <p>Adeline Khouri was born and raised in Paris and comes from Lebanon. She is a Franco-Lebanese international speaker and Theology of the Body educator, passionate about proclaiming the beauty and dignity of the human person.</p>
         <p>She draws on Maronite spirituality, the Song of Songs and the wisdom of the Eastern Fathers to enrich our understanding of the human person and our vocation to love.</p>
         <p>Her vision is to integrate Theology of the Body with holistic formation, leadership development, youth mentoring, healing principles and executive coaching. She accompanies people in their personal, relational and spiritual growth.</p>
@@ -194,9 +173,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
     </div>
   </section>
 
-  <section class="band alt reflect" id="reflection">
+  <section class="band alt parch reflect" id="reflection">
     <div class="wrap">
-      <p class="kicker">From Lebanon, for the universal Church</p>
+      <svg class="orn" aria-hidden="true"><use href="#syrcross"/></svg>
+        <p class="label">From Lebanon, for the universal Church</p>
       <blockquote>
         <p class="big">I was born in the West. But I come from the East.</p>
         <p>Lebanon has taught me to see the human person through a different lens, one shaped by faith, suffering, beauty, Scripture and hope.</p>
@@ -210,8 +190,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 
   <section class="band" id="speaking">
     <div class="wrap">
-      <h2>Speaking</h2>
-      <p class="lead">Adeline speaks internationally to parishes, schools, conferences, retreats and leadership groups.</p>
+      <svg class="orn" aria-hidden="true"><use href="#syrcross"/></svg>
+        <p class="label">Speaking</p>
+      <h2>Talks for parishes, schools, conferences and retreats</h2>
+      <p>Adeline speaks internationally to parishes, schools, conferences, retreats and leadership groups.</p>
       <div class="grid">
         <div class="card"><h3>The Song of Songs and the body</h3><p>The Bride and the Bridegroom as an ancient biblical language for love, desire, the body and the gift of self.</p></div>
         <div class="card"><h3>Treasures of the Christian East</h3><p>What Maronite spirituality and the Eastern Fathers bring to Theology of the Body and the universal Church.</p></div>
@@ -222,9 +204,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
     </div>
   </section>
 
-  <section class="band alt invite" id="invite">
+  <section class="band alt parch invite" id="invite">
     <div class="wrap">
       <div>
+        <svg class="orn" aria-hidden="true"><use href="#syrcross"/></svg>
+        <p class="label">Invitations</p>
         <h2>Invite Adeline to speak</h2>
         <p>Tell us a little about your event and we'll be in touch. Questions of any kind are welcome here too.</p>
       </div>
@@ -238,7 +222,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
         <div class="f"><label for="location">Location</label><input id="location" name="location" maxlength="300"></div>
         <div class="f full"><label for="message">Tell us about your event <span class="req">*</span></label><textarea id="message" name="message" required maxlength="6000"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-        <div class="f full"><button class="btn" type="submit" id="send">Send invitation</button></div>
+        <div class="f full"><button class="btn solid" type="submit" id="send">Send invitation</button></div>
       </form>
     </div>
   </section>
@@ -246,7 +230,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 
 <footer>
   <div class="wrap">
-    <span>&copy; <span id="yr">2026</span> Adeline Khouri · The Bride from the East</span>
+    <span><span class="syr" lang="syc" title="Shlomo: peace">ܫܠܡܐ</span>&copy; <span id="yr">2026</span> Adeline Khouri · The Bride from the East</span>
     <a href="#top">Back to top</a>
   </div>
 </footer>
@@ -294,6 +278,51 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
       show("This preview can't send messages yet. The form will work on the live site.", false);
     } finally { btn.disabled = false; status.scrollIntoView({ block: "nearest" }); }
   });
+}
+
+{
+  const s = document.getElementById("scene");
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight;
+    if (!W || !H) return;
+    let seed = 11;
+    const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const ridge = (base, amp, n) => {
+      let d = `M0 ${H}L0 ${base}`;
+      for (let i = 1; i <= n; i++) {
+        const x = W * i / n, y = base - amp * (.4 + r() * .6) * Math.sin(i * 1.7 + r());
+        d += `Q${(x - W / n / 2).toFixed(0)} ${(y - amp * .5).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}`;
+      }
+      return d + `L${W} ${H}Z`;
+    };
+    const cedar = (x, y, k, c) => `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})" fill="${c}"><rect x="-3" y="-90" width="6" height="94"/><path d="M-10-96h20l14 8h-48zM-30-76h60l18 9h-96zM-48-56h96l20 10h-136zM-62-36h124l18 10h-160z"/></g>`;
+    let out = `<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a4a"/><stop offset=".45" stop-color="#6d5a6e"/><stop offset=".72" stop-color="#e7b58c"/><stop offset="1" stop-color="#f6dfba"/></linearGradient>
+      <radialGradient id="sun"><stop offset="0" stop-color="#fff3d6"/><stop offset=".35" stop-color="#f8d79e" stop-opacity=".9"/><stop offset="1" stop-color="#f8d79e" stop-opacity="0"/></radialGradient>
+      <path id="lf" d="M0 0C12-12 36-13 50-4 36 8 12 9 0 0z"/></defs>
+      <rect width="${W}" height="${H}" fill="url(#sk)"/>
+      <circle cx="${W * .62}" cy="${H * .66}" r="${Math.min(W, H) * .32}" fill="url(#sun)"/>
+      <path d="${ridge(H * .70, H * .08, 7)}" fill="#a98a8c" opacity=".7"/>
+      <path d="${ridge(H * .78, H * .07, 9)}" fill="#7c6a78"/>`;
+    for (let i = 0; i < Math.round(W / 70); i++) out += cedar(r() * W, H * (.8 + r() * .04), .35 + r() * .2, "#4d4a5c");
+    out += `<path d="${ridge(H * .86, H * .05, 6)}" fill="#3d3f52"/>`;
+    for (let i = 0; i < Math.round(W / 160); i++) out += cedar(r() * W, H * (.9 + r() * .03), .7 + r() * .4, "#2b3044");
+    out += `<path d="${ridge(H * .95, H * .03, 5)}" fill="#1f2436"/>`;
+    const bx = W * .02, by = H * .99, len = Math.min(W * .55, 720);
+    let br = `<path d="M${bx} ${by}C${bx + len * .3} ${by - H * .16} ${bx + len * .6} ${by - H * .2} ${bx + len} ${by - H * .24}" stroke="#3a3326" stroke-width="5" fill="none"/>`;
+    for (let i = 1; i < 14; i++) {
+      const t = i / 14, x = bx + len * t, y = by - H * (.24 * Math.pow(t, .8));
+      const k = 1.1 + r() * .6;
+      br += `<use href="#lf" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${-60 - r() * 30}) scale(${k.toFixed(2)})" fill="#6b7a45"/>`;
+      br += `<use href="#lf" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${40 + r() * 30}) scale(${k.toFixed(2)})" fill="#55623a"/>`;
+      if (i % 4 === 2) br += `<ellipse cx="${x.toFixed(0)}" cy="${(y + 14).toFixed(0)}" rx="8" ry="10" fill="#3b4a2a"/>`;
+    }
+    out += br;
+    s.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    s.setAttribute("preserveAspectRatio", "none");
+    s.innerHTML = out;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(s);
 }
 </script>
 </body>
