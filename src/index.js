@@ -7,7 +7,7 @@ import schema from "../migrations/0001_create_submissions.sql";
 //   POST /api/contact
 //
 // Forms work with or without JavaScript:
-//   - public/js/forms.js submits with fetch and asks for JSON back.
+//   - the form script in public/index.html submits with fetch and asks for JSON back.
 //   - A plain HTML submit gets a 303 redirect to /thanks/ (or back with ?error=1).
 
 export default {
@@ -111,8 +111,7 @@ function respondOk(wantsJson, url, formName) {
 
 function respondError(wantsJson, url, formName, status, errors) {
   if (wantsJson) return json({ ok: false, errors }, status);
-  const back = { "class-signup": "/class/", "speaking-inquiry": "/speaking/", contact: "/contact/" }[formName];
-  return Response.redirect(new URL(`${back}?error=1#form`, url.origin).toString(), 303);
+  return Response.redirect(new URL(`/?error=1#invite`, url.origin).toString(), 303);
 }
 
 function json(body, status = 200, headers = {}) {
