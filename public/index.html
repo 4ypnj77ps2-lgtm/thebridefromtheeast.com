@@ -6,9 +6,10 @@
 <title>Adeline Khouri</title>
 <meta name="claude:search" content="A one-page speaker website for a Theology of the Body educator and international speaker. Visitors read her biography and a personal reflection, see her talk themes, and send a speaking invitation through a form. Full-width hero of a historic landscape painting of a Lebanese valley with a large white serif name and outlined buttons, then calm white and rose sections.">
 <meta name="description" content="Adeline Khouri, the little bride from the East: Franco-Lebanese international speaker and Theology of the Body educator. Invite her to speak.">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Karla:wght@400;600&family=Noto+Sans+Syriac:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Karla:wght@400;600&display=swap">
 <style>
 /* VOICE  tender, prayerful and warm; a speaker people just heard and want to find again
    IDEA   Syriac Lebanese heritage: a carved Maronite stone arch and Syriac cross over golden-hour hills, cedars and olive, on parchment
@@ -95,9 +96,9 @@ textarea{min-height:130px;resize:vertical}
 .status.ok{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
 .status.bad{background:color-mix(in srgb,var(--rose) 16%,transparent);color:var(--rosed)}
 .invite .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
-footer{background:#1c2a4a;color:#fff;padding:32px max(5vw,16px);font-size:15px}
+footer{background:var(--bg2);color:var(--soft);border-top:1px solid var(--line);padding:56px max(5vw,16px) 36px;font-size:15px}
 
-footer a{color:#fff}
+
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
 .welcome h2{color:#fff}
 .hero-in{max-width:940px;justify-self:center;width:100%;padding:clamp(72px,9vw,120px) clamp(28px,6vw,90px) 64px !important;margin-bottom:0}
@@ -106,12 +107,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 .frieze{height:22px;background-color:#1c2a4a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 11L11 0l11 11-11 11zM22 11L33 0l11 11-11 11z' fill='none' stroke='%23c9a86a' stroke-width='1.4'/%3E%3Cpath d='M9 11h4M11 9v4M31 11h4M33 9v4' stroke='%23c9a86a' stroke-width='1.6'/%3E%3C/svg%3E");background-position:center}
 .parch{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
 .orn{display:block;width:34px;height:34px;color:var(--rose);margin:0 0 14px}
-.syr{font-family:"Noto Sans Syriac",serif;font-size:26px;direction:rtl;unicode-bidi:isolate;margin-inline-end:10px;color:#c9a86a}
+.syr-unused{font-family:"Noto Sans Syriac",serif;font-size:26px;direction:rtl;unicode-bidi:isolate;margin-inline-end:10px;color:#c9a86a}
 .about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
 .portrait{margin:0;position:relative;padding:12px;border:1.5px solid #c9a86a;border-radius:999px 999px 24px 24px}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:640/774;object-fit:cover;border-radius:999px 999px 16px 16px}
 .about .roles{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 28px;border-top:0;margin-top:8px}
 .about .roles li{border-top:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:12px}
+.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#f6f1e5;box-shadow:0 0 0 2px #c9a86a}
+footer{text-align:center}
+footer .logo{display:block;width:min(220px,55vw);height:auto;margin:0 auto 28px}
+footer .wrap{justify-content:center;flex-direction:column;align-items:center}
+footer a{color:var(--rosed)}
 @media(max-width:860px){.portrait{max-width:420px;width:100%;justify-self:center}.about,.two,
 .invite .wrap,.welcome .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.top nav a.hide-sm{display:none}body{font-size:16px}.btns .btn{width:100%}}
@@ -124,7 +131,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
     <img class="scene" src="img/hero.jpg" alt="" width="1800" height="1264" fetchpriority="high">
     <div class="shade"></div>
     <header class="top">
-      <a class="brand" href="#top">Adeline Khouri</a>
+      <a class="brand" href="#top"><img src="img/mark.jpg" alt="" width="52" height="52">Adeline Khouri</a>
       <nav aria-label="Main">
         <a class="hide-sm" href="#about">About</a>
         <a class="hide-sm" href="#reflection">Reflection</a>
@@ -238,8 +245,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 </main>
 
 <footer>
+  <img class="logo" src="img/logo.png" alt="The Bride from the East" width="485" height="700">
   <div class="wrap">
-    <span><span class="syr" lang="syc" title="Shlomo: peace">ܫܠܡܐ</span>&copy; <span id="yr">2026</span> Adeline Khouri · The Bride from the East</span>
+    <span>&copy; <span id="yr">2026</span> Adeline Khouri · The Bride from the East</span>
     <a href="#top">Back to top</a>
   </div>
 </footer>
