@@ -1,5 +1,8 @@
 {
   "label": "Invitations",
   "title": "Invite Adeline to speak",
-  "intro": "Tell us a little about your event and we'll be in touch. Questions of any kind are welcome here too."
+  "intro": "Tell us a little about your event and we'll be in touch. Questions of any kind are welcome here too.",
+  "booking_link": "",
+  "booking_text": "Prefer to talk it over first? Book a short call with Adeline.",
+  "booking_button": "Book a call"
 }

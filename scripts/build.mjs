@@ -111,6 +111,16 @@ ${events
       </div>`
   : "";
 
+// Calendly (or any booking page): shown only once a link is filled in.
+const bookingLink = /^https:\/\//i.test(href(invite.booking_link)) ? href(invite.booking_link) : "";
+const bookingHtml = bookingLink
+  ? `
+        <div class="booking">
+          ${p(invite.booking_text)}
+          <a class="btn" href="${esc(bookingLink)}" target="_blank" rel="noopener">${esc(str(invite.booking_button) || "Book a call")}</a>
+        </div>`
+  : "";
+
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -214,7 +224,7 @@ ${talks.length ? `      <div class="grid">\n${talks.map((t) => `        <div cla
         <svg class="orn" aria-hidden="true"><use href="#syrcross"/></svg>
         ${p(invite.label, ' class="label"')}
         ${h("h2", str(invite.title) || "Invite Adeline to speak")}
-        ${p(invite.intro)}
+        ${p(invite.intro)}${bookingHtml}
       </div>
       <form id="inq" method="post" action="/api/speaking-inquiry" novalidate>
         <p class="status" id="status" role="status" aria-live="polite" hidden></p>

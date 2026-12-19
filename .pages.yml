@@ -183,6 +183,16 @@ content:
       - name: intro
         label: Text next to the form
         type: text
+      - name: booking_link
+        label: Calendly link
+        description: Paste your Calendly link (it starts with https://calendly.com/). A "Book a call" button then appears next to the invitation form. Leave empty to hide the button.
+        type: string
+      - name: booking_text
+        label: Line above the Book a call button
+        type: string
+      - name: booking_button
+        label: Book a call button text
+        type: string
 
   - name: settings
     label: Search and footer
