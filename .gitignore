@@ -4,3 +4,6 @@ node_modules/
 !.dev.vars.example
 .env*
 .DS_Store
+
+# Generated from ./content by scripts/build.mjs
+public/index.html

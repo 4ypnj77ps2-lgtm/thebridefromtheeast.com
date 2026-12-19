@@ -1,0 +1,18 @@
+{
+  "photo": "/img/adeline.jpg",
+  "photo_description": "Adeline Khouri, smiling",
+  "label": "About Adeline",
+  "title": "Accompanying people in their personal, relational and spiritual growth",
+  "paragraphs": [
+    "Adeline Khouri was born and raised in Paris and comes from Lebanon. She is a Franco-Lebanese international speaker and Theology of the Body educator, passionate about proclaiming the beauty and dignity of the human person.",
+    "She draws on Maronite spirituality, the Song of Songs and the wisdom of the Eastern Fathers to enrich our understanding of the human person and our vocation to love.",
+    "Her vision is to integrate Theology of the Body with holistic formation, leadership development, youth mentoring, healing principles and executive coaching. She accompanies people in their personal, relational and spiritual growth."
+  ],
+  "areas": ["Holistic formation", "Leadership development", "Youth mentoring", "Healing principles", "Executive coaching"],
+  "roles": [
+    { "organization": "Theology of the Body Institute", "role": "Certified Theology of the Body educator" },
+    { "organization": "Theology of the Body Lebanon", "role": "Founding board member" },
+    { "organization": "TOB Educators", "role": "Board member and consultant" },
+    { "organization": "Cedar of Lebanon FertilityCare Center", "role": "Board member" }
+  ]
+}

@@ -4,27 +4,27 @@ The website for The Bride from the East: Theology of the Body through Eastern Ch
 
 Everything runs on Cloudflare: the pages are static files served by **Cloudflare Workers (static assets)**, and the forms post to a small Worker that saves each submission in a **Cloudflare D1** database.
 
-> **Styling is a neutral placeholder.** The brand guide is being redone. When it's ready, change the variables at the top of `public/css/style.css` (colors, fonts, spacing).
+## Editing the words and photos (no code)
+
+All of Adeline's text and photos live in small files in `content/`, and `scripts/build.mjs` turns them into `public/index.html` on every deploy. The design (`site/style.css`, `site/page.js` and the layout in `scripts/build.mjs`) stays the same whatever she types.
+
+Adeline edits the content with **[Pages CMS](https://app.pagescms.org)**: she signs in with her GitHub account, opens this repository, and gets plain forms (Top of the page, About Adeline, Reflection, Speaking topics, Upcoming talks, Invitation form, Search and footer). Photos upload to `public/img`. Saving commits to `main`, and Cloudflare redeploys about a minute later. The editor screens are defined in `.pages.yml`.
+
+Don't edit `public/index.html` directly: it is generated and not stored in git. If a content file ever has a mistake the build can't read, the deploy fails and the previous version of the site stays live.
 
 ## What's here
 
 ```
-public/                 Static site (served as-is)
-  index.html            Home, funnels to class sign-up
-  about/                About
-  class/                The Class, with the sign-up (waitlist) form
-  speaking/             Speaking, with the inquiry form
-  contact/              Contact form
-  thanks/               Shown after any form is sent
-  404.html              Not-found page
-  css/style.css         All styles; theme variables in :root
-  js/forms.js           Sends forms without a page reload (forms still work without JS)
-src/
-  index.js              Worker: POST /api/class-signup, /api/speaking-inquiry, /api/contact
-  forms.js              Which fields each form accepts, required fields, max lengths
-migrations/
-  0001_create_submissions.sql   D1 tables: class_signups, speaking_inquiries, contact_messages
-wrangler.jsonc          Cloudflare config (assets, D1 binding, custom domain)
+content/                Adeline's words and photo paths (edited in Pages CMS)
+site/style.css          All styles
+site/page.js            Year in footer, hides past talks, sends the invitation form
+scripts/build.mjs       Builds public/index.html from content/ + site/
+.pages.yml              Pages CMS editor screens
+public/                 Static files served as-is (images, 404, thanks page)
+src/index.js            Worker: POST /api/speaking-inquiry (and other form routes)
+src/forms.js            Which fields each form accepts, required fields, max lengths
+migrations/             D1 tables
+wrangler.jsonc          Cloudflare config (build command, assets, D1, custom domain)
 ```
 
 ## How it deploys
@@ -53,7 +53,7 @@ npm run deploy
 
 ```sh
 npm run db:migrate:local     # first time only
-npm run dev                  # http://localhost:8787
+npm run dev                  # builds the page, then http://localhost:8787
 ```
 
 Local form submissions go to a local copy of the database in `.wrangler/`, not the live one.
@@ -81,8 +81,7 @@ The site is for a friend, and she should end up owning it. Two parts:
 
 ## To do
 
-- [ ] **Brand**: apply the new brand guide via the CSS variables in `public/css/style.css`.
-- [ ] **Copy**: replace every "Placeholder" on the pages.
+- [ ] **Copy**: Adeline reviews her text in Pages CMS.
 - [ ] **Email notifications**: see the `TODO` in `src/index.js`. Options: Cloudflare Email Routing's `send_email` binding (free, sends to a verified address) or a provider like Resend or Postmark.
 - [ ] **Payments**: undecided whether the class takes payment. If yes, Stripe Checkout fits well: add a `/api/checkout` route and a migration adding payment columns to `class_signups`.
 - [ ] **Spam**: forms have a hidden honeypot field. If spam gets through, add [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/).

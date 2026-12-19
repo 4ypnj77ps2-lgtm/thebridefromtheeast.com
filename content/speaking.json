@@ -1,0 +1,12 @@
+{
+  "label": "Speaking",
+  "title": "Speaking around the world",
+  "intro": "Adeline speaks to audiences around the world, from international conferences and leadership gatherings to dioceses, universities, retreats and parishes.",
+  "talks": [
+    { "title": "The Song of Songs and the body", "description": "The Bride and the Bridegroom as an ancient biblical language for love, desire, the body and the gift of self." },
+    { "title": "Treasures of the Christian East", "description": "What Maronite spirituality and the Eastern Fathers bring to Theology of the Body and the universal Church." },
+    { "title": "Our vocation to love", "description": "The beauty and dignity of the human person, for young people, couples and families." },
+    { "title": "Formation and leadership", "description": "Theology of the Body woven into holistic formation, mentoring and leadership development." }
+  ],
+  "note": "Talk themes are drawn from her bio as a starting point, for Adeline to adjust."
+}

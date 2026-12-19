@@ -1,0 +1,200 @@
+# Pages CMS (https://pagescms.org) editor for Adeline.
+# Each entry below is one screen in the editor. Saving commits the JSON file
+# to main, and Cloudflare rebuilds and deploys the site about a minute later.
+
+media:
+  input: public/img
+  output: /img
+
+content:
+  - name: top
+    label: Top of the page
+    type: file
+    path: content/top.json
+    fields:
+      - name: kicker
+        label: Small line above your name
+        type: string
+      - name: name
+        label: Your name
+        type: string
+        required: true
+      - name: lead
+        label: Short introduction under your name
+        type: text
+      - name: hero_image
+        label: Big background picture
+        description: A wide landscape photo works best.
+        type: image
+      - name: welcome_title
+        label: Welcome banner title
+        type: string
+      - name: welcome_text
+        label: Welcome banner text
+        type: text
+      - name: welcome_button
+        label: Welcome banner button
+        type: string
+
+  - name: about
+    label: About Adeline
+    type: file
+    path: content/about.json
+    fields:
+      - name: photo
+        label: Your photo
+        description: A portrait (taller than wide) works best.
+        type: image
+      - name: photo_description
+        label: Describe the photo in a few words
+        description: Read aloud to visitors who cannot see images.
+        type: string
+      - name: label
+        label: Small heading
+        type: string
+      - name: title
+        label: Big heading
+        type: string
+      - name: paragraphs
+        label: Biography paragraphs
+        description: Each box is one paragraph. Add or remove paragraphs as you like.
+        type: text
+        list: true
+      - name: areas
+        label: Areas of your work
+        description: Short words shown as little olive bubbles.
+        type: string
+        list: true
+      - name: roles
+        label: Roles and organizations
+        type: object
+        list: true
+        fields:
+          - name: organization
+            label: Organization
+            type: string
+          - name: role
+            label: Your role
+            type: string
+
+  - name: reflection
+    label: Reflection
+    type: file
+    path: content/reflection.json
+    fields:
+      - name: label
+        label: Small heading
+        type: string
+      - name: opening_line
+        label: Opening line (shown large)
+        type: text
+      - name: paragraphs
+        label: Paragraphs
+        type: text
+        list: true
+      - name: themes
+        label: Theme words (shown in olive italics)
+        type: string
+        list: true
+      - name: closing
+        label: Closing sentence
+        type: text
+      - name: closing_highlight
+        label: Closing words in burgundy italics
+        type: string
+      - name: signature
+        label: Signature
+        type: string
+
+  - name: speaking
+    label: Speaking topics
+    type: file
+    path: content/speaking.json
+    fields:
+      - name: label
+        label: Small heading
+        type: string
+      - name: title
+        label: Big heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: talks
+        label: Talk topics
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Topic title
+            type: string
+          - name: description
+            label: Short description
+            type: text
+      - name: note
+        label: Small note under the topics
+        description: Leave empty to hide it.
+        type: string
+
+  - name: events
+    label: Upcoming talks
+    type: file
+    path: content/events.json
+    fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: intro
+        label: Short line under the heading
+        type: string
+      - name: events
+        label: Talks
+        description: Shown under your speaking topics, soonest first. Talks disappear by themselves once their date has passed. With no talks, this part is hidden.
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: title
+            label: Event name
+            type: string
+            required: true
+          - name: place
+            label: City and country
+            type: string
+          - name: link
+            label: Web page for the event (optional)
+            type: string
+
+  - name: invite
+    label: Invitation form
+    type: file
+    path: content/invite.json
+    fields:
+      - name: label
+        label: Small heading
+        type: string
+      - name: title
+        label: Big heading
+        type: string
+      - name: intro
+        label: Text next to the form
+        type: text
+
+  - name: settings
+    label: Search and footer
+    type: file
+    path: content/settings.json
+    fields:
+      - name: page_title
+        label: Browser tab title
+        type: string
+      - name: search_description
+        label: Description shown in Google results
+        type: text
+      - name: footer_text
+        label: Footer text after the © year
+        type: string
