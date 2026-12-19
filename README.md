@@ -6,19 +6,22 @@ Everything runs on Cloudflare: the pages are static files served by **Cloudflare
 
 ## Editing the words and photos (no code)
 
-All of Adeline's text and photos live in small files in `content/`, and `scripts/build.mjs` turns them into `public/index.html` on every deploy. The design (`site/style.css`, `site/page.js` and the layout in `scripts/build.mjs`) stays the same whatever she types.
+All of Adeline's text and photos live in small files in `content/`, and `scripts/build.mjs` turns them into the finished site in `dist/` (a copy of `public/` plus the built pages) on every deploy. The design (`site/style.css`, `site/page.js` and the layout in `scripts/build.mjs`) stays the same whatever she types.
 
 Adeline edits the content with **[Pages CMS](https://app.pagescms.org)**: she signs in with her GitHub account, opens this repository, and gets plain forms (Top of the page, About Adeline, Reflection, Speaking topics, Upcoming talks, Invitation form, Search and footer). Photos upload to `public/img`. Saving commits to `main`, and Cloudflare redeploys about a minute later. The editor screens are defined in `.pages.yml`.
 
-Don't edit `public/index.html` directly: it is generated and not stored in git. If a content file ever has a mistake the build can't read, the deploy fails and the previous version of the site stays live.
+She can also add **extra pages** (`content/pages/*.json`, one file per page, the file name is the web address). Each page has a header picture, a title and a stack of sections she picks from: text, cards (2 to 4 side by side), tabs, picture, quote and button (Email Adeline, Book a call, invitation form or any link). Pages marked "Show in the menu" appear in the top menu on computers and in the footer. To add a new kind of section, add a component in `.pages.yml`, list it under the page's `sections` blocks, and add a function with the same name to `BLOCKS` in `scripts/build.mjs`.
+
+`dist/` is generated and not stored in git, so don't edit it. If a content file ever has a mistake the build can't read, the deploy fails and the previous version of the site stays live.
 
 ## What's here
 
 ```
 content/                Adeline's words and photo paths (edited in Pages CMS)
+content/pages/          Extra pages, one JSON file each
 site/style.css          All styles
 site/page.js            Year in footer, hides past talks, sends the invitation form
-scripts/build.mjs       Builds public/index.html from content/ + site/
+scripts/build.mjs       Builds dist/ (homepage + extra pages) from content/ + site/ + public/
 .pages.yml              Pages CMS editor screens
 public/                 Static files served as-is (images, 404, thanks page)
 src/index.js            Worker: POST /api/speaking-inquiry (and other form routes)

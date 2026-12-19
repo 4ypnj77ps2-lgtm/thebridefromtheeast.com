@@ -6,6 +6,175 @@ media:
   input: public/img
   output: /img
 
+# Blocks Adeline can stack on a new page. Each one is drawn by the function
+# with the same name in BLOCKS in scripts/build.mjs. To add a new kind of
+# block, add a component here, list it under "sections" below, and add its
+# function there.
+components:
+  background:
+    label: Background
+    type: select
+    default: plain
+    options:
+      values:
+        - { value: plain, label: Plain (cream) }
+        - { value: shaded, label: Shaded (parchment) }
+        - { value: burgundy, label: Burgundy band }
+  text:
+    type: object
+    label: Text
+    fields:
+      - name: heading
+        label: Heading (optional)
+        type: string
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          format: html
+      - name: background
+        component: background
+  cards:
+    type: object
+    label: Cards (2, 3 or 4 side by side)
+    fields:
+      - name: heading
+        label: Heading (optional)
+        type: string
+      - name: intro
+        label: Short line under the heading (optional)
+        type: text
+      - name: columns
+        label: How many side by side on a computer
+        type: select
+        default: "3"
+        options:
+          values: ["2", "3", "4"]
+      - name: items
+        label: Cards
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: text
+            label: Text
+            type: text
+          - name: image
+            label: Picture (optional)
+            type: image
+          - name: link
+            label: Link (optional)
+            description: A web address, or /#invite for the invitation form.
+            type: string
+          - name: link_label
+            label: Link text
+            type: string
+      - name: background
+        component: background
+  tabs:
+    type: object
+    label: Tabs
+    fields:
+      - name: heading
+        label: Heading (optional)
+        type: string
+      - name: items
+        label: Tabs
+        description: Visitors click a tab name to see its text. Three or four tabs work best.
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Tab name
+            type: string
+          - name: body
+            label: Text shown under this tab
+            type: rich-text
+            options:
+              format: html
+      - name: background
+        component: background
+  image:
+    type: object
+    label: Picture
+    fields:
+      - name: image
+        label: Picture
+        type: image
+      - name: description
+        label: Describe the picture in a few words
+        description: Read aloud to visitors who cannot see images.
+        type: string
+      - name: caption
+        label: Caption under the picture (optional)
+        type: string
+      - name: size
+        label: Size
+        type: select
+        default: normal
+        options:
+          values:
+            - { value: normal, label: Normal }
+            - { value: wide, label: Full width }
+      - name: background
+        component: background
+  quote:
+    type: object
+    label: Quote
+    fields:
+      - name: text
+        label: Quote
+        type: text
+      - name: attribution
+        label: Who said it (optional)
+        type: string
+      - name: background
+        component: background
+  button:
+    type: object
+    label: Button
+    fields:
+      - name: heading
+        label: Heading above the button (optional)
+        type: string
+      - name: text
+        label: Short text above the button (optional)
+        type: text
+      - name: kind
+        label: What the button does
+        type: select
+        default: email
+        options:
+          values:
+            - { value: email, label: Email Adeline }
+            - { value: calendly, label: Book a call (Calendly) }
+            - { value: invite, label: Go to the invitation form }
+            - { value: link, label: Open another web page }
+      - name: label
+        label: Button text
+        description: Leave empty for the usual wording, such as "Email Adeline".
+        type: string
+      - name: email
+        label: Email address (for Email Adeline)
+        description: Leave empty to use the address under Search and footer.
+        type: string
+      - name: link
+        label: Web address (for Open another web page)
+        description: For Book a call, leave empty to use the Calendly link from the Invitation form.
+        type: string
+      - name: style
+        label: Style
+        type: select
+        default: solid
+        options:
+          values:
+            - { value: solid, label: Filled }
+            - { value: outline, label: Outline }
+      - name: background
+        component: background
+
 content:
   - name: top
     label: Top of the page
@@ -194,6 +363,69 @@ content:
         label: Book a call button text
         type: string
 
+  - name: pages
+    label: Extra pages
+    type: collection
+    path: content/pages
+    filename: '{primary}.json'
+    create:
+      label: Add a page
+    view:
+      fields: [title, show_in_menu]
+    fields:
+      - name: title
+        label: Page title
+        description: Shown large on the header picture. The page's web address is made from the title when you first save, for example bridefromtheeast.com/retreats/.
+        type: string
+        required: true
+      - name: kicker
+        label: Small line above the title (optional)
+        type: string
+      - name: intro
+        label: Short introduction under the title (optional)
+        type: text
+      - name: header_image
+        label: Header picture
+        description: A wide photo works best. Leave empty to use the homepage picture.
+        type: image
+      - name: sections
+        label: Page sections
+        description: Add sections one after another (text, cards, tabs, picture, quote, button). Drag them to change the order.
+        type: block
+        list: true
+        blocks:
+          - { name: text, component: text }
+          - { name: cards, component: cards }
+          - { name: tabs, component: tabs }
+          - { name: image, component: image }
+          - { name: quote, component: quote }
+          - { name: button, component: button }
+      - name: show_in_menu
+        label: Show in the menu
+        type: boolean
+        default: true
+      - name: menu_label
+        label: Menu name (optional)
+        description: A short name for the menu. Leave empty to use the page title.
+        type: string
+      - name: menu_order
+        label: Menu position
+        description: Lower numbers come first.
+        type: number
+        default: 1
+      - name: invite_banner
+        label: Show the "Invite Adeline" banner at the bottom
+        type: boolean
+        default: true
+      - name: search_description
+        label: Description shown in Google results (optional)
+        type: text
+      - name: hidden
+        label: Hide this page for now
+        description: Turn on to take the page off the site without deleting it.
+        type: boolean
+        default: false
+
   - name: settings
     label: Search and footer
     type: file
@@ -207,4 +439,8 @@ content:
         type: text
       - name: footer_text
         label: Footer text after the © year
+        type: string
+      - name: contact_email
+        label: Your email address for "Email Adeline" buttons
+        description: Visitors will see this address when they click the button.
         type: string

@@ -4,18 +4,18 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
 
-  // public/index.html is generated from ./content (Adeline edits it in Pages
+  // The site in ./dist is generated from ./content and ./public (Adeline edits content in Pages
   // CMS). Wrangler runs this before every deploy and dev session, including
   // Cloudflare's automatic deploys from GitHub.
   "build": {
     "command": "node scripts/build.mjs",
-    "watch_dir": ["content", "site", "scripts"]
+    "watch_dir": ["content", "site", "scripts", "public"]
   },
 
-  // Static pages live in ./public. Requests for /api/* go to the Worker
+  // The built site lives in ./dist (see "build" above). Requests for /api/* go to the Worker
   // (src/index.js) first; everything else is served straight from assets.
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]

@@ -8,6 +8,25 @@
     upcoming.querySelectorAll("li[data-date]").forEach((li) => { if (li.dataset.date < today) li.remove(); });
     if (!upcoming.querySelector("li")) upcoming.remove();
   }
+  // Tabs on extra pages: click or use the arrow keys.
+  document.querySelectorAll("[data-tabs]").forEach((box) => {
+    const tabs = [...box.querySelectorAll('[role="tab"]')];
+    const select = (t) => tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute("aria-selected", on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", (ev) => {
+        const d = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        const n = tabs[(i + d + tabs.length) % tabs.length];
+        select(n); n.focus(); ev.preventDefault();
+      });
+    });
+  });
   const form = document.getElementById("inq");
   const status = document.getElementById("status");
   const btn = document.getElementById("send");
@@ -28,8 +47,8 @@
       el.insertAdjacentElement("afterend", p);
     }
   };
-  if (new URLSearchParams(location.search).get("error")) show("Something went wrong. Please check the form and try again.", false);
-  form.addEventListener("submit", async (ev) => {
+  if (form && new URLSearchParams(location.search).get("error")) show("Something went wrong. Please check the form and try again.", false);
+  if (form) form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     clear();
     const local = {};
